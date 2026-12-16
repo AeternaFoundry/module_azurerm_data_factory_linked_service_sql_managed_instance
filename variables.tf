@@ -63,6 +63,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.data_factory_linked_service_sql_managed_instances : (
+        (v.connection_string_key_vault_id == null) == (v.connection_string_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both connection_string_key_vault_id and connection_string_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_factory_linked_service_sql_managed_instances : (
+        (v.service_principal_key_key_vault_id == null) == (v.service_principal_key_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both service_principal_key_key_vault_id and service_principal_key_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_factory_linked_service_sql_managed_instances : (
         !can(regex("^[-.+?/<>*%&:\\\\]+$", v.name))
       )
     ])
